@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <meta name="theme-color" content="#6366f1" />
+    <meta name="description" content="ArogyaAI — Free AI health triage for rural India in Tamil, Hindi and English" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ArogyaAI" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>ArogyaAI — ஆரோக்யாAI — आरोग्यAI</title>
+    <style>
+      body { margin: 0; background: #07071a; color: #f1f5f9; font-family: system-ui, sans-serif; }
+      #root { min-height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content"
+       style="position:absolute;top:-40px;left:0;background:#6366f1;color:#fff;padding:8px 16px;z-index:9999;border-radius:0 0 8px 0;font-size:14px;font-weight:600;text-decoration:none;transition:top 0.2s"
+       onfocus="this.style.top='0'" onblur="this.style.top='-40px'">
+      Skip to main content
+    </a>
+    <div id="sr-announcer" aria-live="polite" aria-atomic="true"
+         style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(r => console.log('SW registered'))
+            .catch(e => console.warn('SW failed:', e));
+        });
+      }
+    </script>
+  </body>
+</html>
